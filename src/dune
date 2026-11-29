@@ -1,6 +1,13 @@
 
+(library
+ (name maxflow)
+ (wrapped false)
+ (modules graph tools gfile))
+
 (executable
  (name ftest)
+ (modules ftest)
+ (libraries maxflow)
  ;; (libraries )
  
  ;; Disable some warnings

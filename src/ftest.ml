@@ -1,3 +1,4 @@
+open Tools
 open Gfile
     
 let () =
@@ -25,11 +26,11 @@ let () =
   and _sink = int_of_string Sys.argv.(3)
   in
 
-  (* Open file *)
+  (* Read the input graph. *)
   let graph = from_file infile in
 
-  (* Rewrite the graph that has been read. *)
-  let () = write_file outfile graph in
+  (* Copy its nodes into a graph with no arcs. *)
+  let cloned_graph = clone_nodes graph in
 
-  ()
-
+  (* Write the cloned graph. *)
+  write_file outfile cloned_graph

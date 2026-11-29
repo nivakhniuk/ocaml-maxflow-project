@@ -1,0 +1,3 @@
+(test
+ (name tools_test)
+ (libraries maxflow))

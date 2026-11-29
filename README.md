@@ -3,6 +3,9 @@ Base project for Ocaml project on Ford-Fulkerson. This project contains some sim
 To use, you should install the *OCaml Platform* extension in VSCode.
 Then open VSCode in the root directory of this repository (command line: `code path/to/ocaml-maxflow-project`).
 
+Run the Tools checks from the project root with `dune runtest`.
+The checks are in `tests/tools_test.ml`; `src/ftest.ml` is the command-line graph program.
+
 Features :
  - full compilation as VSCode build task (Ctrl+Shift+b)
  - highlights of compilation errors as you type
