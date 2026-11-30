@@ -25,4 +25,23 @@ let () =
   assert (find_arc updated 0 1 = Some {src = 0; tgt = 1; lbl = 8});
   assert (find_arc added 0 1 = Some {src = 0; tgt = 1; lbl = 5});
 
-  print_endline "All Tools checks passed!"
+  print_endline "All Tools checks passed!";
+
+  (* export: write the existing mapped graph and check its contents. *)
+  let path = Filename.temp_file "export_test_" ".dot" in
+  Gfile.export path mapped;
+
+  let file = open_in path in
+  let rec read_lines () =
+    match input_line file with
+    | line -> String.trim line :: read_lines ()
+    | exception End_of_file -> []
+  in
+  let lines = read_lines () in
+  close_in file;
+  Sys.remove path;
+
+  List.iter (fun expected -> assert (List.mem expected lines))
+    ["0;"; "1;"; "2;"; "0 -> 1 [label = \"5\"];"; "}"];
+
+  print_endline "All export checks passed!"
