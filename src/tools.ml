@@ -17,3 +17,9 @@ let add_arc gr id1 id2 n =
 
 
 (* Replace _gr and _f by gr and f when you start writing the real function. *)
+
+(*transformer arc list en string list*)
+
+(*concatener les String list pour tester dfs*)
+
+

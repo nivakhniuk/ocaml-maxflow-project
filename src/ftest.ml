@@ -22,8 +22,8 @@ let () =
   and outfile = Sys.argv.(4)
   
   (* These command-line arguments are not used for the moment. *)
-  and _source = int_of_string Sys.argv.(2)
-  and _sink = int_of_string Sys.argv.(3)
+  and source = int_of_string Sys.argv.(2)
+  and sink = int_of_string Sys.argv.(3)
   in
 
   (* Read the input graph. *)
@@ -33,4 +33,15 @@ let () =
   let cloned_graph = clone_nodes graph in
 
   (* Write the cloned graph. *)
-  write_file outfile cloned_graph
+  write_file outfile cloned_graph ;
+
+  (* Test of dfs: look for a path from source to sink.
+     dfs needs an int graph, but from_file gives a string graph : we convert it to with gmap. *)
+  let int_graph = gmap graph int_of_string in
+  match Fordfulkerson.dfs int_graph [] source sink with
+  | None -> Printf.printf "Pas de chemin de %d a %d\n" source sink
+  | Some chemin ->
+    Printf.printf "Chemin trouve de %d a %d :\n" source sink ;
+    List.iter (fun arc -> Printf.printf "  %d -> %d (capacite %d)\n" arc.Graph.src arc.Graph.tgt arc.Graph.lbl) chemin
+
+  

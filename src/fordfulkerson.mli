@@ -1,3 +1,3 @@
 open Graph
-open Tools
 
+val dfs : (int graph) -> (id list) -> id -> id -> (int arc list) option

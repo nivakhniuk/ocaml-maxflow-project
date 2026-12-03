@@ -1,20 +1,14 @@
-
 (library
  (name maxflow)
  (wrapped false)
- (modules graph tools gfile))
+ (modules graph tools gfile fordfulkerson))
 
 (executable
  (name ftest)
  (modules ftest)
  (libraries maxflow)
  ;; (libraries )
- 
  ;; Disable some warnings
  ;; (flags (:standard -w -6))
-
  ;; Link to executable in main dir
- (promote (until-clean))
- 
- )
-
+ (promote (until-clean)))
