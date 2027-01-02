@@ -60,12 +60,15 @@ let rec update_residual graph path bottleneck =
         end
 
 
-let fordFulkerson graph idsource idsink =
+let fordFulkerson_with_residual graph idsource idsink =
     let rec loop graph totalflow =
         match find_path graph idsource idsink with
-        | None | Some [] -> totalflow (* dfs returned an empty path: return totalflow *)
+        | None | Some [] -> (totalflow, graph)
         | Some path -> (* dfs returned a non-empty path: update residual graph & add bottleneck value to totalflow*)
             let bottleneck = compute_bottleneck path in
             loop (update_residual graph path bottleneck) (totalflow + bottleneck)
     in
     loop graph 0
+
+let fordFulkerson graph idsource idsink =
+    fst (fordFulkerson_with_residual graph idsource idsink)
