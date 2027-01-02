@@ -2,7 +2,7 @@
 (library
  (name maxflow)
  (wrapped false)
- (modules graph tools gfile fordfulkerson))
+ (modules graph tools gfile fordfulkerson mincost))
 
 (executable
  (name ftest)
