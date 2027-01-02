@@ -1,4 +1,4 @@
 (tests
- (names tools_test export_test fordfulkerson_test)
+ (names tools_test export_test fordfulkerson_test mincost_test)
  (deps (glob_files ../graphs/*.txt))
  (libraries maxflow))
