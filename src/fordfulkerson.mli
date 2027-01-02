@@ -9,3 +9,6 @@ open Graph
 
 (* FordFulkerson : graph -> source -> sink -> maxflow *)
 val fordFulkerson: int graph -> id -> id -> int
+
+(* Returns the maximum flow and the final residual graph. *)
+val fordFulkerson_with_residual : int graph -> id -> id -> int * int graph
